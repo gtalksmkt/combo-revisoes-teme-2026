@@ -23,7 +23,7 @@
     --line-2: rgba(255,255,255,0.22);
   }
 
-  html, body { margin: 0; padding: 0; background: #000; color: var(--ink); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  html, body { margin: 0; padding: 0; background: #000; color: var(--ink); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   * { box-sizing: border-box; }
   img { max-width: 100%; display: block; }
   a { color: inherit; text-decoration: none; }
@@ -89,8 +89,7 @@
   @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
   .hero-meta .ed { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; }
 
-  .hero h1 { font-family: 'Archivo Black', sans-serif; font-size: 60px; line-height: 0.92; letter-spacing: -0.03em; text-transform: uppercase; margin: 0 0 20px; }
-  .hero h1 .small { display: block; font-size: 0.18em; letter-spacing: 0.32em; color: var(--ink-3); font-family: 'Inter', sans-serif; font-weight: 700; line-height: 1; margin-bottom: 18px; -webkit-text-stroke: 0; }
+  .hero h1 { font-family: 'Archivo Black', sans-serif; font-size: 44px; line-height: 1.0; letter-spacing: -0.025em; text-transform: uppercase; margin: 0 0 20px; }
 
   .hero-lede { font-size: 18px; line-height: 1.5; color: var(--ink-2); max-width: 620px; margin: 0 0 24px; }
   .hero-cta { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
@@ -161,8 +160,11 @@
   .duo-card .when small { display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 13px; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
   .duo-card p { font-size: 16px; line-height: 1.55; color: var(--ink-2); margin: 0; }
   .duo-card .keypoints { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--line); }
-  .duo-card .kp { font-size: 14px; color: var(--ink-2); display: flex; gap: 10px; align-items: center; }
-  .duo-card .kp::before { content: '◆'; color: var(--red); font-size: 8px; }
+  .duo-card .kp { font-size: 14px; color: var(--ink-2); display: flex; gap: 10px; align-items: flex-start; }
+  .duo-card .kp::before { content: '◆'; color: var(--red); font-size: 8px; flex-shrink: 0; margin-top: 4px; }
+
+  /* prevent grid blowout on narrow viewports */
+  .event-grid > *, .compare-grid > *, .duo > *, .hero-inner > *, .section-head > * { min-width: 0; }
 
   /* ── EVENT DEEP (teorica/pratica) ── */
   .event-block { padding: 140px 0; border-top: 1px solid var(--line); position: relative; }
@@ -183,6 +185,11 @@
   .event-meta .v { font-family: 'Archivo Black', sans-serif; font-size: 22px; letter-spacing: -0.01em; line-height: 1; }
   .event-meta .v small { display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 13px; color: var(--ink-3); letter-spacing: 0; margin-top: 6px; }
 
+  /* ── EVENT STAT ── */
+  .event-stat { padding: 20px 24px; border-left: 4px solid var(--red); background: rgba(225,10,20,0.06); margin: 0 0 28px; }
+  .event-stat-n { font-family: 'Archivo Black', sans-serif; font-size: 32px; color: var(--red); line-height: 1; letter-spacing: -0.02em; }
+  .event-stat-t { font-size: 14px; color: var(--ink-2); margin-top: 8px; line-height: 1.4; }
+
   .event-right { display: flex; flex-direction: column; gap: 24px; }
   .event-slot { width: 100%; aspect-ratio: 4/5; background: var(--bg-2); border: 1px solid var(--line); position: relative; overflow: hidden; }
   .event-callout { padding: 28px; background: var(--bg-2); border: 1px solid var(--line); border-left: 4px solid var(--red); }
@@ -202,7 +209,7 @@
   .temas { margin-top: 64px; padding-top: 56px; border-top: 1px solid var(--line); }
   .temas h4 { font-family: 'Archivo Black', sans-serif; font-size: 28px; text-transform: uppercase; margin: 0 0 28px; letter-spacing: -0.01em; }
   .temas h4 small { display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 0.18em; color: var(--ink-3); text-transform: uppercase; margin-bottom: 12px; }
-  .temas-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .temas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .tema {
     padding: 22px 18px; border: 1px solid var(--line-2);
     background: rgba(255,255,255,0.02);
@@ -212,6 +219,7 @@
   .tema:hover { border-color: var(--red); background: rgba(225,10,20,0.06); transform: translateY(-2px); }
   .tema .ix { font-family: 'Archivo Black', sans-serif; font-size: 13px; color: var(--red); letter-spacing: 0.1em; }
   .tema .nm { font-family: 'Archivo Black', sans-serif; font-size: 16px; line-height: 1.05; text-transform: uppercase; letter-spacing: -0.005em; }
+  .temas-cta { margin-top: 32px; }
 
   /* ── PRATICA — dynamics ── */
   .dyn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
@@ -238,6 +246,20 @@
   .feedback-points { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
   .feedback-points div { font-size: 14px; color: var(--ink-2); padding-left: 18px; position: relative; padding-top: 4px; padding-bottom: 4px; }
   .feedback-points div::before { content: ''; position: absolute; left: 0; top: 12px; width: 8px; height: 2px; background: var(--red); }
+
+  /* ── COMO VAI SER O EVENTO ── */
+  .evento-section { background: #050505; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .evento-photo-slot {
+    width: 100%; aspect-ratio: 16/7;
+    background: var(--bg-2); border: 1px solid var(--line);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 64px;
+  }
+  .evento-photo-slot .slot-label {
+    font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 700;
+  }
 
   /* ── WHY COMBO ── */
   .why-combo { background: #050505; padding: 140px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
@@ -325,12 +347,144 @@
     --slot-placeholder-color: var(--ink-3);
   }
 
+  /* ── TEORICA INFO CARD ── */
+  .teorica-info-card {
+    background: var(--bg-2); border: 1px solid var(--line);
+    padding: 40px 36px; display: flex; flex-direction: column; gap: 32px;
+  }
+  .tic-stat { border-left: 4px solid var(--red); padding-left: 24px; }
+  .tic-stat .tic-num { font-family: 'Archivo Black', sans-serif; font-size: 72px; line-height: 0.9; color: var(--red); letter-spacing: -0.03em; }
+  .tic-stat .tic-num span { font-size: 0.5em; color: var(--ink-3); }
+  .tic-stat .tic-txt { font-size: 15px; color: var(--ink-2); line-height: 1.5; margin-top: 12px; max-width: 260px; }
+  .tic-items { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .tic-item { padding: 18px 16px; border: 1px solid var(--line-2); background: rgba(255,255,255,0.02); display: flex; flex-direction: column; gap: 6px; }
+  .tic-item .tic-val { font-family: 'Archivo Black', sans-serif; font-size: 26px; line-height: 1; letter-spacing: -0.02em; }
+  .tic-item .tic-lab { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; }
+
+  /* ── PRATICA SLIDESHOW ── */
+  .pratica-slideshow {
+    width: 100%; aspect-ratio: 4/5;
+    background: var(--bg-2); border: 1px solid var(--line);
+    position: relative; overflow: hidden;
+  }
+  .slide-track {
+    display: flex; height: 100%;
+    transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
+  }
+  .slide {
+    min-width: 100%; height: 100%;
+    background: var(--bg-2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .slide image-slot { width: 100%; height: 100%; }
+  .slide-dots {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 8px; z-index: 2;
+  }
+  .slide-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(255,255,255,0.28); cursor: pointer;
+    transition: background .3s, transform .3s;
+  }
+  .slide-dot.active { background: var(--red); transform: scale(1.3); }
+
   /* ── decorative dotted patterns ── */
   .dots {
     position: absolute; pointer-events: none;
     background-image: radial-gradient(rgba(255,255,255,0.18) 1px, transparent 1px);
     background-size: 16px 16px;
   }
+
+  /* ══════════════════════════════════════
+     RESPONSIVE — TABLET (≤ 860px)
+  ══════════════════════════════════════ */
+  @media (max-width: 860px) {
+    .wrap { padding: 0 28px; }
+
+    /* nav */
+    .nav-inner { height: 72px; }
+    .logo img { height: 60px; }
+    .nav-links { gap: 20px; font-size: 13px; }
+    .nav-links a:not(.btn) { display: none; }
+
+    /* hero */
+    .hero { padding: 28px 0 48px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+    .hero-right { order: -1; }
+    .hero-right .hero-slot { display: none !important; }
+    .hero-card-row { display: none; }
+    .hero h1 { font-size: 34px; }
+    .hero-lede { font-size: 15px; }
+
+    /* combo section */
+    .section-head { grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px; }
+    .duo { grid-template-columns: 1fr; }
+    .duo-arrow { display: none; }
+
+    /* event sections */
+    .event-block { padding: 64px 0; }
+    .event-grid { grid-template-columns: 1fr; gap: 40px; }
+    .event-num { font-size: 80px; }
+    .temas-grid { grid-template-columns: repeat(2, 1fr); }
+
+    /* pratica section */
+    .feedback-section { grid-template-columns: 1fr; gap: 40px; }
+    .feedback-points { grid-template-columns: 1fr; }
+
+    /* evento */
+    .evento-section .event-grid { grid-template-columns: 1fr; }
+
+    /* dinamica */
+    .dyn-grid { grid-template-columns: repeat(2, 1fr); }
+
+    /* why */
+    .why-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+    /* planos */
+    .compare-grid { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+    /* footer */
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  }
+
+  /* ══════════════════════════════════════
+     RESPONSIVE — MOBILE (≤ 480px)
+  ══════════════════════════════════════ */
+  @media (max-width: 480px) {
+    .wrap { padding: 0 20px; }
+
+    /* hero */
+    .hero h1 { font-size: 28px; }
+    .hero-lede { font-size: 14px; }
+    .btn.lg { padding: 16px 24px; font-size: 14px; width: 100%; text-align: center; justify-content: center; }
+
+    /* sections */
+    .event-block { padding: 48px 0; }
+    .event-num { font-size: 60px; }
+    .event-meta { grid-template-columns: 1fr 1fr; }
+    .temas-grid { grid-template-columns: 1fr; }
+    .included-grid { grid-template-columns: 1fr; }
+
+    /* dinamica */
+    .dyn-grid { grid-template-columns: 1fr; }
+
+    /* why */
+    .why-grid { grid-template-columns: 1fr; }
+
+    /* teorica info card */
+    .tic-items { grid-template-columns: 1fr 1fr; }
+    .tic-stat .tic-num { font-size: 52px; }
+
+    /* planos */
+    .compare-grid { max-width: 100%; }
+    .compare-card { padding: 28px 20px; }
+
+    /* footer */
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bot { flex-direction: column; gap: 8px; text-align: center; }
+  }
+
 </style>
 </head>
 <body>
@@ -363,13 +517,10 @@
         <span class="ed">Edição 2026 · 1ª e 2ª fase</span>
       </div>
       <h1>
-        <span class="small">Combo Revisões TEME 2026</span>
-        Prepare-se<br/>até o <span class="red">RQE.</span>
+        A preparação completa para a sua conquista do <span class="red">RQE</span> em Medicina de Emergência
       </h1>
       <p class="hero-lede">
-        Uma jornada presencial completa para as duas fases da prova de
-        Título em Medicina de Emergência da ABRAMEDE — revisão teórica direcionada
-        e simulações práticas no formato da banca.
+        Uma jornada completa pensada para as duas fases da Prova de Título de Medicina de Emergência da ABRAMEDE.
       </p>
       <div class="hero-cta">
         <a href="#planos" class="btn lg">Quero garantir meu combo <span class="arr">→</span></a>
@@ -383,7 +534,7 @@
       </div>
       <div class="hero-card-row">
         <div class="hero-card">
-          <div class="l">Teórica</div>
+          <div class="l">Teórica Virtual</div>
           <div class="v">31.07<small>1 dia · São Paulo</small></div>
         </div>
         <div class="hero-card">
@@ -399,7 +550,7 @@
 <!-- ============== MARQUEE ============== -->
 <div class="marquee">
   <div class="marquee-track">
-    <span class="marquee-item">Revisão Teórica</span>
+    <span class="marquee-item">Revisão Teórica Virtual</span>
     <span class="marquee-item">Revisão Prática</span>
     <span class="marquee-item">Professores titulados</span>
     <span class="marquee-item">+30 cenários</span>
@@ -407,8 +558,7 @@
     <span class="marquee-item">Material impresso</span>
     <span class="marquee-item">Debriefing</span>
     <span class="marquee-item">São Paulo · SP</span>
-    <!-- duplicate for seamless loop -->
-    <span class="marquee-item">Revisão Teórica</span>
+    <span class="marquee-item">Revisão Teórica Virtual</span>
     <span class="marquee-item">Revisão Prática</span>
     <span class="marquee-item">Professores titulados</span>
     <span class="marquee-item">+30 cenários</span>
@@ -426,7 +576,7 @@
     <div class="section-head">
       <div>
         <div class="section-tag"><span class="num">01</span><span class="lab">O Combo</span></div>
-        <h2>A prova não <span class="red">termina na teórica.</span></h2>
+        <h2>Prepare-se até o <span class="red">RQE</span></h2>
       </div>
       <p>
         O Combo Revisões TEME reúne os dois momentos que decidem a sua aprovação:
@@ -438,26 +588,31 @@
 
     <div class="duo">
       <div class="duo-card">
-        <div class="ix">Momento 01 · 1ª fase</div>
-        <h3>Revisão<br/>Teórica<br/>Presencial</h3>
-        <div class="when">31 julho · 2026<small>São Paulo · SP · 08h às 18h</small></div>
-        <p>Um dia inteiro para revisar o que realmente importa antes da prova teórica — 10 aulas presenciais com professores titulados, alinhadas ao edital da ABRAMEDE.</p>
+        <div class="ix">1ª FASE</div>
+        <h3>Revisão Teórica<br/>Virtual</h3>
+        <div class="when">31 de julho · 2026<small>ONLINE | 08H ÀS 18H</small></div>
+        <p>Assista a transmissão no dia com 10 aulas alinhadas ao edital da ABRAMEDE. Material online incluso e acesso às gravações para revisar quando quiser até a prova.</p>
         <div class="keypoints">
-          <div class="kp">10 aulas presenciais direcionadas ao edital</div>
-          <div class="kp">Material impresso exclusivo</div>
-          <div class="kp">Acesso online às gravações após o evento</div>
+          <div class="kp">10 aulas transmitidas no dia do evento</div>
+          <div class="kp">Material online exclusivo</div>
+          <div class="kp">Acesso de qualquer lugar do Brasil</div>
+          <div class="kp">Gravações disponíveis após a transmissão</div>
+          <div class="kp">Revise quando quiser até a data da prova</div>
         </div>
       </div>
 
       <div class="duo-card" style="background: linear-gradient(180deg, #1a0306 0%, #0a0a0a 100%); border-color: var(--red);">
-        <div class="ix">Momento 02 · 2ª fase</div>
-        <h3>Revisão<br/>Prática<br/>Presencial</h3>
-        <div class="when">3 dias presenciais<small>São Paulo · SP · +30 cenários</small></div>
-        <p>Treine como se estivesse diante da banca. Imersão de 3 dias com simulação realística no modelo da ABRAMEDE — você lidera estações e recebe feedback em cada debriefing.</p>
+        <div class="ix">2ª FASE</div>
+        <h3>Revisão Prática<br/>Presencial</h3>
+        <div class="when">24, 25 e 26 de Setembro · 2026<small>SÃO PAULO – SP | 08H ÀS 18H</small></div>
+        <p>Treine como se estivesse diante da banca. Imersão de 3 dias com simulação realística no modelo da ABRAMEDE — você lidera estações e recebe feedback dos professores.</p>
         <div class="keypoints">
-          <div class="kp">Mais de 30 cenários práticos</div>
-          <div class="kp">Liderança de estação por aluno</div>
-          <div class="kp">Apenas 100 vagas</div>
+          <div class="kp">5 estações de simulações diferentes</div>
+          <div class="kp">30 cenários realistas</div>
+          <div class="kp">Workshops de POCUS e Via Aérea</div>
+          <div class="kp">10 encontros online até a data da prova</div>
+          <div class="kp">Coffee break durante todo o evento</div>
+          <div class="kp">Área de auto treinamento</div>
         </div>
       </div>
 
@@ -472,33 +627,37 @@
   <div class="wrap">
     <div class="event-grid">
       <div class="event-left">
-        <div class="event-eyebrow">Momento 01 · Revisão Teórica TEME</div>
+        <div class="event-eyebrow">Momento 01 · Revisão Teórica Virtual TEME</div>
         <div class="event-num">01</div>
-        <h3>Um dia inteiro<br/>para revisar<br/>o que <span class="red">realmente importa.</span></h3>
-        <p class="pitch">
-          Revisão presencial em São Paulo voltada à 1ª fase do TEME — prova teórica.
-          Conteúdo conduzido por professores titulados, organizado nos blocos mais
-          relevantes do edital da ABRAMEDE, com material impresso exclusivo e acesso
-          posterior às aulas gravadas.
-        </p>
+        <h3>Revise o que cai<br/>na teórica —<br/><span class="red">transmissão no dia 31.07.</span></h3>
 
         <div class="event-meta">
-          <div class="cell"><div class="l">Data</div><div class="v">31.07.2026<small>sexta-feira</small></div></div>
-          <div class="cell"><div class="l">Horário</div><div class="v">08h – 18h<small>10 horas de imersão</small></div></div>
-          <div class="cell"><div class="l">Local</div><div class="v">São Paulo<small>SP · Presencial</small></div></div>
-          <div class="cell"><div class="l">Formato</div><div class="v">10 aulas<small>+ material impresso + online pós-evento</small></div></div>
+          <div class="cell"><div class="l">Data</div><div class="v">31.07<small>Sexta-feira</small></div></div>
+          <div class="cell"><div class="l">Horário</div><div class="v">08h – 18h<small>10h de transmissão</small></div></div>
+          <div class="cell"><div class="l">Formato</div><div class="v">Online<small>Transmissão no dia</small></div></div>
+          <div class="cell"><div class="l">Acesso</div><div class="v">Gravações<small>disponíveis pós-transmissão</small></div></div>
         </div>
 
-        <a href="#planos" class="btn">Quero a Revisão Teórica <span class="arr">→</span></a>
+        <div class="event-stat">
+          <div class="event-stat-n">8 a cada 10</div>
+          <div class="event-stat-t">emergencistas aprovados no TEME 2025 foram alunos Talks</div>
+        </div>
+
+        <a href="#planos" class="btn">Quero garantir meu combo <span class="arr">→</span></a>
       </div>
 
       <div class="event-right">
-        <div class="event-slot">
-          <image-slot id="teorica-photo" placeholder="Foto sala de aula / professor" shape="rect"></image-slot>
-        </div>
-        <div class="event-callout">
-          <p>"Um dia inteiro para revisar o que realmente importa antes da prova teórica do TEME."</p>
-          <cite>— Frase-chave Revisão Teórica</cite>
+        <div class="teorica-info-card">
+          <div class="tic-stat">
+            <div class="tic-num">8<span>/10</span></div>
+            <div class="tic-txt">emergencistas aprovados no TEME 2025 foram alunos Talks</div>
+          </div>
+          <div class="tic-items">
+            <div class="tic-item"><div class="tic-val">10</div><div class="tic-lab">Aulas online</div></div>
+            <div class="tic-item"><div class="tic-val">1 dia</div><div class="tic-lab">Transmissão no dia</div></div>
+            <div class="tic-item"><div class="tic-val">31.07</div><div class="tic-lab">Data da transmissão</div></div>
+            <div class="tic-item"><div class="tic-val">100%</div><div class="tic-lab">Online · de onde quiser</div></div>
+          </div>
         </div>
       </div>
     </div>
@@ -506,30 +665,30 @@
     <div class="included">
       <h4>O que está incluso</h4>
       <div class="included-grid">
-        <div class="included-item"><div class="ch">+</div><p>10 aulas presenciais direcionadas ao edital da ABRAMEDE</p></div>
-        <div class="included-item"><div class="ch">+</div><p>Professores titulados em medicina de emergência</p></div>
-        <div class="included-item"><div class="ch">+</div><p>Material impresso exclusivo entregue no evento</p></div>
-        <div class="included-item"><div class="ch">+</div><p>Coffee break contínuo durante todo o dia</p></div>
-        <div class="included-item"><div class="ch">+</div><p>Almoço incluso na sua inscrição</p></div>
-        <div class="included-item"><div class="ch">+</div><p>Aulas disponibilizadas online após o evento</p></div>
-        <div class="included-item"><div class="ch">+</div><p>Vagas limitadas para melhor experiência presencial</p></div>
+        <div class="included-item"><div class="ch">+</div><p>10 aulas transmitidas direcionadas ao edital da ABRAMEDE</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Material online exclusivo</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Acesso à transmissão no dia 31.07.2026</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Acesse de qualquer lugar do Brasil</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Professores titulados em Medicina de Emergência</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Gravações disponíveis logo após a transmissão</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Revise as aulas quando quiser até a data da prova</p></div>
         <div class="included-item"><div class="ch">+</div><p>Conteúdo objetivo para a reta final antes da prova</p></div>
       </div>
     </div>
 
     <div class="temas">
-      <h4><small>10 blocos · conteúdo direcionado ao edital</small>Temas abordados</h4>
+      <h4><small>7 temas · conteúdo direcionado ao edital</small>O que você vai aprender</h4>
       <div class="temas-grid">
-        <div class="tema"><div class="ix">01</div><div class="nm">Reanimação, choque & ventilação mecânica</div></div>
-        <div class="tema"><div class="ix">02</div><div class="nm">Trauma & APH</div></div>
-        <div class="tema"><div class="ix">03</div><div class="nm">Via aérea & POCUS</div></div>
-        <div class="tema"><div class="ix">04</div><div class="nm">Sepse & toxicologia</div></div>
-        <div class="tema"><div class="ix">05</div><div class="nm">Emergências clínicas</div></div>
-        <div class="tema"><div class="ix">06</div><div class="nm">Emergência pediátrica</div></div>
-        <div class="tema"><div class="ix">07</div><div class="nm">Neuro</div></div>
-        <div class="tema"><div class="ix">08</div><div class="nm">Cardio</div></div>
-        <div class="tema"><div class="ix">09</div><div class="nm">Revisão dos "O's"</div></div>
-        <div class="tema"><div class="ix">10</div><div class="nm">Gestão & legislação</div></div>
+        <div class="tema"><div class="ix">01</div><div class="nm">Reanimação, Choque e Ventilação Mecânica</div></div>
+        <div class="tema"><div class="ix">02</div><div class="nm">Trauma e APH</div></div>
+        <div class="tema"><div class="ix">03</div><div class="nm">Via Aérea e POCUS</div></div>
+        <div class="tema"><div class="ix">04</div><div class="nm">Sepse e Toxicologia</div></div>
+        <div class="tema"><div class="ix">05</div><div class="nm">Emergências Clínicas</div></div>
+        <div class="tema"><div class="ix">06</div><div class="nm">Emergência Pediátrica</div></div>
+        <div class="tema"><div class="ix">07</div><div class="nm">Neuro, Cardio, Revisão dos "O's", Gestão e Legislação</div></div>
+      </div>
+      <div class="temas-cta">
+        <a href="#" class="btn ghost">Confira a programação completa clicando aqui! <span class="arr">→</span></a>
       </div>
     </div>
   </div>
@@ -543,30 +702,39 @@
       <div class="event-left">
         <div class="event-eyebrow">Momento 02 · Revisão Prática TEME</div>
         <div class="event-num">02</div>
-        <h3>Treine como<br/>se estivesse<br/><span class="red">diante da banca.</span></h3>
-        <p class="pitch">
-          Imersão presencial de 3 dias em formato de simulação realística — estações
-          construídas no modelo da prova prática da ABRAMEDE. Cada aluno lidera
-          cenários, recebe feedback em debriefing e treina raciocínio clínico sob pressão.
-        </p>
+        <h3>Treine a prática<br/>como se estivesse<br/><span class="red">diante da banca.</span></h3>
 
         <div class="event-meta">
-          <div class="cell"><div class="l">Duração</div><div class="v">3 dias<small>imersão presencial</small></div></div>
-          <div class="cell"><div class="l">Cenários</div><div class="v">+30<small>estações simuladas</small></div></div>
-          <div class="cell"><div class="l">Vagas</div><div class="v">100<small>turmas reduzidas</small></div></div>
-          <div class="cell"><div class="l">Formato</div><div class="v">ABRAMEDE<small>modelo real da prova</small></div></div>
+          <div class="cell"><div class="l">Data</div><div class="v">24, 25 e 26.09<small>3 dias de imersão</small></div></div>
+          <div class="cell"><div class="l">Horário</div><div class="v">08h – 18h<small>10h por dia</small></div></div>
+          <div class="cell"><div class="l">Local</div><div class="v">São Paulo/SP<small>Presencial</small></div></div>
+          <div class="cell"><div class="l">Formato</div><div class="v">+30 Cenários<small>distribuídos entre as 5 estações, com manequins realistas</small></div></div>
         </div>
 
-        <a href="#planos" class="btn">Quero a Revisão Prática <span class="arr">→</span></a>
+        <div class="event-stat">
+          <div class="event-stat-n">100%</div>
+          <div class="event-stat-t">dos cenários da prova prática do TEME 2025 — acertamos todos</div>
+        </div>
+
+        <a href="#planos" class="btn">Quero garantir meu combo <span class="arr">→</span></a>
       </div>
 
       <div class="event-right">
-        <div class="event-slot">
-          <image-slot id="pratica-photo" placeholder="Foto simulação / estação prática" shape="rect"></image-slot>
-        </div>
-        <div class="event-callout">
-          <p>"Treine como se estivesse diante da banca."</p>
-          <cite>— Frase-chave Revisão Prática</cite>
+        <div class="pratica-slideshow">
+          <div class="slide-track" id="slideTrack">
+            <div class="slide"><img src="foto-pratica-01.png" alt="Revisão Prática TEME 2026" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="slide"><img src="foto-pratica-02.png" alt="Revisão Prática TEME 2026" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="slide"><img src="foto-pratica-03.png" alt="Revisão Prática TEME 2026" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="slide"><img src="foto-pratica-04.png" alt="Revisão Prática TEME 2026" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="slide"><img src="foto-pratica-05.png" alt="Revisão Prática TEME 2026" style="width:100%;height:100%;object-fit:cover;"></div>
+          </div>
+          <div class="slide-dots" id="slideDots">
+            <div class="slide-dot active"></div>
+            <div class="slide-dot"></div>
+            <div class="slide-dot"></div>
+            <div class="slide-dot"></div>
+            <div class="slide-dot"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -580,12 +748,12 @@
       <div class="dyn-card">
         <div class="step">01</div>
         <h5>Entra na estação</h5>
-        <p>Você recebe o cenário simulado no modelo da prova da ABRAMEDE. Os temas não são revelados antes — para preservar a imprevisibilidade da prova real.</p>
+        <p>Você recebe o cenário no modelo da prova da ABRAMEDE, simulando o dia da prova.</p>
       </div>
       <div class="dyn-card">
         <div class="step">02</div>
         <h5>Lidera o caso</h5>
-        <p>Interpreta o caso, conduz a situação, organiza a equipe, comunica a conduta. Cada aluno lidera pelo menos uma vez em cada tema selecionado.</p>
+        <p>Interpreta o caso, conduz a situação, organiza a equipe e comunica a conduta. Cada aluno lidera pelo menos uma vez em cada tema selecionado.</p>
       </div>
       <div class="dyn-card">
         <div class="step">03</div>
@@ -605,49 +773,37 @@
         <div>Tomada de decisão sob pressão</div>
       </div>
     </div>
-
-    <div class="included" style="margin-top: 80px;">
-      <h4>O que está incluso</h4>
-      <div class="included-grid">
-        <div class="included-item"><div class="ch">+</div><p>3 dias de simulações presenciais</p></div>
-        <div class="included-item"><div class="ch">+</div><p>Mais de 30 cenários práticos</p></div>
-        <div class="included-item"><div class="ch">+</div><p>Estações no modelo da prova da ABRAMEDE</p></div>
-        <div class="included-item"><div class="ch">+</div><p>Liderança de estação garantida por aluno</p></div>
-        <div class="included-item"><div class="ch">+</div><p>Feedback em debriefing após cada cenário</p></div>
-        <div class="included-item"><div class="ch">+</div><p>Coffee break contínuo durante todo o dia</p></div>
-        <div class="included-item"><div class="ch">+</div><p>Apenas 100 vagas para qualidade da imersão</p></div>
-        <div class="included-item"><div class="ch">+</div><p>Conteúdo focado em raciocínio clínico sob pressão</p></div>
-      </div>
-    </div>
   </div>
 </section>
 
 
-<!-- ============== POR QUE O COMBO ============== -->
-<section class="why-combo">
-  <div class="why-bg-blob"></div>
-  <div class="wrap why-inner">
-    <div class="section-tag" style="margin-bottom: 20px;"><span class="num">03</span><span class="lab">Por que fazer o combo</span></div>
-    <p class="why-quote">
-      A prova não termina na <span class="strike-red">teórica</span>. Sua preparação também <span class="red">não pode terminar.</span>
-    </p>
-    <div class="why-cite">— Discurso central do Combo Revisões TEME 2026</div>
+<!-- ============== COMO VAI SER O EVENTO ============== -->
+<section class="section evento-section" id="evento">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag"><span class="num">03</span><span class="lab">O Evento</span></div>
+        <h2>Como vai ser <span class="red">o evento</span></h2>
+      </div>
+      <p>
+        Uma estrutura montada para replicar as condições reais da prova prática da ABRAMEDE — manequins realistas, estações organizadas e professores titulados como avaliadores em cada cenário.
+      </p>
+    </div>
+    <div class="evento-photo-slot" style="aspect-ratio: unset; background: transparent; border: none; display: block; padding: 0;">
+      <img src="mapa-do-evento.webp" alt="Mapa do Evento" style="width: 100%; height: auto; display: block;">
+    </div>
 
-    <div class="why-grid">
-      <div class="why-cell">
-        <div class="ix">01</div>
-        <h5>Conteúdo + simulação na mesma jornada</h5>
-        <p>Você não compra duas revisões soltas. Compra uma estratégia conectada — teoria objetiva na reta final + treino prático antes da banca, no mesmo plano de estudo.</p>
-      </div>
-      <div class="why-cell">
-        <div class="ix">02</div>
-        <h5>Reta final até o RQE</h5>
-        <p>A jornada acompanha o aluno da 1ª fase à 2ª fase. Quem faz só a teórica para no meio do caminho. O combo é para quem quer chegar até o RQE.</p>
-      </div>
-      <div class="why-cell">
-        <div class="ix">03</div>
-        <h5>Experiência presencial completa</h5>
-        <p>Aulas, material impresso, simulações, feedback, alimentação inclusa. Dois eventos pensados para você focar em estudar — e não em logística.</p>
+    <div class="included">
+      <h4>O que está incluso</h4>
+      <div class="included-grid">
+        <div class="included-item"><div class="ch">+</div><p>3 dias de simulações presenciais</p></div>
+        <div class="included-item"><div class="ch">+</div><p>5 estações diferentes no modelo da prova da ABRAMEDE</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Feedback em debriefing ao final</p></div>
+        <div class="included-item"><div class="ch">+</div><p>2 workshops: 1 de POCUS e 1 de Via Aérea</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Mais de 30 cenários práticos distribuídos em 5 estações</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Coffee break contínuo durante todo o dia</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Espaço de autotreinamento</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Conteúdo online incluso até os dias presenciais</p></div>
       </div>
     </div>
   </div>
@@ -672,53 +828,53 @@
     <div class="compare-grid">
       <!-- só teórica -->
       <div class="compare-card">
-        <h4>Plano 01</h4>
-        <h3>Apenas Revisão Teórica</h3>
-        <p class="for">Para quem já tem repertório prático e quer fechar a 1ª fase com revisão direcionada.</p>
+        <h4>Plano 01 — Revisão Teórica Virtual</h4>
+        <h3>Revisão Teórica Virtual</h3>
+        <p class="for">Para quem quer revisar a 1ª fase de onde estiver, com transmissão no dia e acesso às gravações até a prova.</p>
         <ul>
-          <li>1 dia de imersão em São Paulo · 31.07.2026</li>
-          <li>10 aulas presenciais com professores titulados</li>
+          <li>Transmissão online no dia 31.07.2026</li>
+          <li>10 aulas com professores titulados</li>
           <li>Conteúdo alinhado ao edital da ABRAMEDE</li>
-          <li>Material impresso exclusivo</li>
-          <li>Coffee break + almoço inclusos</li>
-          <li>Aulas online após o evento</li>
+          <li>Material online exclusivo</li>
+          <li>Acesso às gravações após a transmissão</li>
+          <li>Revise quando quiser até a data da prova</li>
         </ul>
-        <a href="#" class="btn ghost">Quero apenas a Teórica <span class="arr">→</span></a>
+        <a href="#" class="btn ghost">Quero apenas a teórica <span class="arr">→</span></a>
       </div>
 
       <!-- combo -->
       <div class="compare-card featured">
-        <div class="badge">A maioria escolhe</div>
-        <h4>Plano 02 · Combo</h4>
+        <div class="badge">A maioria escolhe!</div>
+        <h4>Plano 02 — Combo Revisões TEME</h4>
         <h3>Combo Revisões TEME</h3>
         <p class="for">Para quem quer uma jornada completa — da 1ª fase à 2ª fase, com a estratégia inteira até o RQE.</p>
         <ul>
-          <li>Tudo da Revisão Teórica, mais:</li>
-          <li>3 dias de imersão prática presencial</li>
-          <li>+30 cenários simulados no modelo ABRAMEDE</li>
-          <li>Liderança garantida em estações</li>
-          <li>Feedback em debriefing por estação</li>
-          <li>Coffee break durante todos os dias</li>
-          <li>Acesso prioritário às vagas (100 limitadas)</li>
-          <li>Preparação contínua para 1ª e 2ª fase</li>
+          <li>Tudo da Revisão Teórica Virtual, mais:</li>
+          <li>5 estações de simulações diferentes</li>
+          <li>30 cenários realistas</li>
+          <li>Workshops de POCUS e Via Aérea</li>
+          <li>10 encontros online até a data da prova</li>
+          <li>Coffee break durante todo o evento</li>
+          <li>Área de autotreinamento</li>
+          <li>Oferta especial de Combo Revisões</li>
         </ul>
-        <a href="#" class="btn">Quero meu Combo <span class="arr">→</span></a>
+        <a href="#" class="btn">Quero meu combo <span class="arr">→</span></a>
       </div>
 
       <!-- só prática -->
       <div class="compare-card">
-        <h4>Plano 03</h4>
-        <h3>Apenas Revisão Prática</h3>
+        <h4>Plano 03 — Revisão Prática Presencial</h4>
+        <h3>Revisão Prática Presencial</h3>
         <p class="for">Para quem já passou na teórica e foca apenas na 2ª fase — simulação intensiva antes da banca.</p>
         <ul>
-          <li>3 dias presenciais em São Paulo</li>
-          <li>+30 cenários simulados no modelo ABRAMEDE</li>
-          <li>Liderança de estação por aluno</li>
-          <li>Feedback estruturado em cada debriefing</li>
-          <li>Coffee break durante todos os dias</li>
-          <li>Apenas 100 vagas para qualidade da imersão</li>
+          <li>5 estações de simulações diferentes</li>
+          <li>30 cenários realistas</li>
+          <li>Workshops de POCUS e Via Aérea</li>
+          <li>10 encontros online até a data da prova</li>
+          <li>Coffee break durante todo o evento</li>
+          <li>Área de autotreinamento</li>
         </ul>
-        <a href="#" class="btn ghost">Quero apenas a Prática <span class="arr">→</span></a>
+        <a href="#" class="btn ghost">Quero apenas a prática <span class="arr">→</span></a>
       </div>
     </div>
   </div>
@@ -733,7 +889,6 @@
     <h2>Chegue preparado<br/>para as duas etapas<br/>mais <span class="red">importantes do TEME.</span></h2>
     <p>Vagas limitadas. A turma 2026 já está em formação — garanta sua participação antes do fechamento das inscrições.</p>
     <a href="#" class="btn lg">Quero meu Combo Revisões <span class="arr">→</span></a>
-    <div class="micro">31.07.2026 · São Paulo/SP · Combo presencial</div>
   </div>
 </section>
 
@@ -783,5 +938,20 @@
 </footer>
 
 <script src="image-slot.js"></script>
+<script>
+  (function() {
+    const track = document.getElementById('slideTrack');
+    const dots = document.querySelectorAll('#slideDots .slide-dot');
+    let current = 0;
+    const total = 5;
+    function goTo(n) {
+      current = (n + total) % total;
+      track.style.transform = 'translateX(-' + (current * 100) + '%)';
+      dots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
+    }
+    dots.forEach(function(d, i) { d.addEventListener('click', function() { goTo(i); }); });
+    setInterval(function() { goTo(current + 1); }, 4000);
+  })();
+</script>
 </body>
 </html>
