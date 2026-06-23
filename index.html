@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<title>Combo Revisões TEME 2026 — Talks</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+
+<style>
+  :root {
+    --red: #E10A14;
+    --red-deep: #8a0009;
+    --red-glow: #ff2832;
+    --bg: #0a0a0a;
+    --bg-2: #141414;
+    --bg-3: #1c1c1c;
+    --ink: #ffffff;
+    --ink-2: rgba(255,255,255,0.74);
+    --ink-3: rgba(255,255,255,0.48);
+    --line: rgba(255,255,255,0.10);
+    --line-2: rgba(255,255,255,0.22);
+  }
+
+  html, body { margin: 0; padding: 0; background: #000; color: var(--ink); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+
+  /* ── tokens ── */
+  .display { font-family: 'Archivo Black', sans-serif; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.92; }
+  .eyebrow { font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em; font-size: 12px; color: var(--red); }
+  .red { color: var(--red); }
+  .ink-2 { color: var(--ink-2); }
+  .strike-red { position: relative; display: inline-block; }
+  .strike-red::after { content: ''; position: absolute; left: -4px; right: -4px; top: 52%; height: 6px; background: var(--red); transform: rotate(-3deg); }
+
+  /* ── container ── */
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+  section { position: relative; }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,10,10,0.85); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 96px; }
+  .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .logo img { height: 84px; width: auto; max-width: none; display: block; }
+  .nav-links { display: flex; align-items: center; gap: 36px; font-size: 14px; color: var(--ink-2); }
+  .nav-links a { transition: color .2s; }
+  .nav-links a:hover { color: #fff; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px 26px; border-radius: 4px;
+    font-family: 'Inter', sans-serif; font-weight: 800; font-size: 14px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    border: 1.5px solid var(--red); background: var(--red); color: #fff;
+    cursor: pointer; transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { background: #ff1722; box-shadow: 0 8px 32px rgba(225,10,20,0.4); transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: #fff; border-color: var(--line-2); }
+  .btn.ghost:hover { border-color: #fff; box-shadow: none; }
+  .btn.lg { padding: 20px 36px; font-size: 15px; }
+  .btn .arr { display: inline-block; transition: transform .2s; }
+  .btn:hover .arr { transform: translateX(4px); }
+
+  /* ── HERO ── */
+  .hero { padding: 36px 0 60px; overflow: hidden; }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(60% 60% at 85% 10%, rgba(225,10,20,0.50) 0%, transparent 55%),
+      radial-gradient(50% 50% at 5% 90%, rgba(225,10,20,0.30) 0%, transparent 55%);
+  }
+  .hero-grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.30; mix-blend-mode: overlay; background-image: radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1px); background-size: 4px 4px; }
+  .hero-inner { display: grid; grid-template-columns: 1.35fr 1fr; gap: 64px; align-items: end; position: relative; }
+  .hero-meta { display: flex; gap: 24px; align-items: center; margin-bottom: 20px; }
+  .hero-meta .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 14px; border: 1.5px solid var(--red); border-radius: 999px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red);
+  }
+  .hero-meta .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .hero-meta .ed { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; }
+
+  .hero h1 { font-family: 'Archivo Black', sans-serif; font-size: 60px; line-height: 0.92; letter-spacing: -0.03em; text-transform: uppercase; margin: 0 0 20px; }
+  .hero h1 .small { display: block; font-size: 0.18em; letter-spacing: 0.32em; color: var(--ink-3); font-family: 'Inter', sans-serif; font-weight: 700; line-height: 1; margin-bottom: 18px; -webkit-text-stroke: 0; }
+
+  .hero-lede { font-size: 18px; line-height: 1.5; color: var(--ink-2); max-width: 620px; margin: 0 0 24px; }
+  .hero-cta { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .hero-cta .micro { font-size: 13px; color: var(--ink-3); letter-spacing: 0.05em; }
+
+  .hero-right { display: flex; flex-direction: column; gap: 20px; }
+  .hero-slot {
+    width: 100%; aspect-ratio: 3/4;
+    background: var(--bg-2); border: 1px solid var(--line); overflow: hidden; position: relative;
+  }
+  .hero-card-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .hero-card {
+    border: 1px solid var(--line-2); padding: 20px;
+    display: flex; flex-direction: column; gap: 6px; background: rgba(255,255,255,0.02);
+  }
+  .hero-card .l { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; }
+  .hero-card .v { font-family: 'Archivo Black', sans-serif; font-size: 28px; line-height: 1; letter-spacing: -0.01em; }
+  .hero-card .v small { display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 0; color: var(--ink-2); margin-top: 6px; }
+
+  /* ── MARQUEE STRIP ── */
+  .marquee {
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: #050505; overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 56px; padding: 22px 0;
+    animation: scroll 32s linear infinite;
+    white-space: nowrap; width: max-content;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    font-family: 'Archivo Black', sans-serif; font-size: 22px;
+    letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+    display: inline-flex; align-items: center; gap: 56px;
+  }
+  .marquee-item::after { content: '◆'; color: var(--red); font-size: 14px; }
+
+  /* ── SECTION CHROME ── */
+  .section { padding: 130px 0; position: relative; }
+  .section-head { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; margin-bottom: 72px; align-items: end; }
+  .section-head h2 { font-family: 'Archivo Black', sans-serif; font-size: 48px; line-height: 0.92; text-transform: uppercase; margin: 16px 0 0; letter-spacing: -0.025em; }
+  .section-head p { font-size: 19px; color: var(--ink-2); line-height: 1.55; margin: 0; }
+  .section-tag { display: flex; align-items: center; gap: 12px; }
+  .section-tag .num { font-family: 'Archivo Black', sans-serif; font-size: 14px; color: var(--red); letter-spacing: 0.1em; }
+  .section-tag .lab { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; }
+
+  /* ── COMBO DUO ── */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; position: relative; }
+  .duo-arrow {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 72px; height: 72px; border-radius: 50%; background: var(--red);
+    display: flex; align-items: center; justify-content: center; color: #fff;
+    font-family: 'Archivo Black', sans-serif; font-size: 28px;
+    box-shadow: 0 0 0 8px #000, 0 0 40px rgba(225,10,20,0.6);
+    z-index: 2;
+  }
+  .duo-card {
+    background: var(--bg-2); border: 1px solid var(--line);
+    padding: 40px 36px 36px; display: flex; flex-direction: column; gap: 18px;
+    position: relative; min-height: 380px;
+  }
+  .duo-card .ix { font-family: 'Archivo Black', sans-serif; font-size: 14px; color: var(--red); letter-spacing: 0.18em; }
+  .duo-card h3 { font-family: 'Archivo Black', sans-serif; font-size: 30px; text-transform: uppercase; margin: 0; letter-spacing: -0.015em; line-height: 0.95; }
+  .duo-card .when { font-family: 'Archivo Black', sans-serif; font-size: 16px; letter-spacing: 0.04em; color: #fff; }
+  .duo-card .when small { display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 13px; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
+  .duo-card p { font-size: 16px; line-height: 1.55; color: var(--ink-2); margin: 0; }
+  .duo-card .keypoints { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .duo-card .kp { font-size: 14px; color: var(--ink-2); display: flex; gap: 10px; align-items: center; }
+  .duo-card .kp::before { content: '◆'; color: var(--red); font-size: 8px; }
+
+  /* ── EVENT DEEP (teorica/pratica) ── */
+  .event-block { padding: 140px 0; border-top: 1px solid var(--line); position: relative; }
+  .event-block.dark-red {
+    background:
+      radial-gradient(60% 60% at 90% 10%, rgba(225,10,20,0.22) 0%, transparent 60%),
+      #050505;
+  }
+  .event-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 80px; align-items: start; }
+  .event-left .event-num { font-family: 'Archivo Black', sans-serif; font-size: 120px; line-height: 0.85; color: var(--red); letter-spacing: -0.04em; margin: 0 0 20px; }
+  .event-left .event-eyebrow { font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; margin-bottom: 16px; }
+  .event-left h3 { font-family: 'Archivo Black', sans-serif; font-size: 60px; line-height: 0.92; text-transform: uppercase; margin: 0 0 28px; letter-spacing: -0.02em; }
+  .event-left h3 .red { color: var(--red); }
+  .event-left .pitch { font-size: 19px; line-height: 1.55; color: var(--ink-2); margin: 0 0 36px; max-width: 540px; }
+  .event-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 32px 0; }
+  .event-meta .cell { padding: 18px 20px; border: 1px solid var(--line-2); background: rgba(255,255,255,0.02); }
+  .event-meta .l { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); font-weight: 700; margin-bottom: 8px; }
+  .event-meta .v { font-family: 'Archivo Black', sans-serif; font-size: 22px; letter-spacing: -0.01em; line-height: 1; }
+  .event-meta .v small { display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 13px; color: var(--ink-3); letter-spacing: 0; margin-top: 6px; }
+
+  .event-right { display: flex; flex-direction: column; gap: 24px; }
+  .event-slot { width: 100%; aspect-ratio: 4/5; background: var(--bg-2); border: 1px solid var(--line); position: relative; overflow: hidden; }
+  .event-callout { padding: 28px; background: var(--bg-2); border: 1px solid var(--line); border-left: 4px solid var(--red); }
+  .event-callout p { font-size: 17px; line-height: 1.5; margin: 0; color: var(--ink); font-style: italic; }
+  .event-callout cite { display: block; font-style: normal; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); margin-top: 14px; font-weight: 700; }
+
+  /* ── INCLUDED LIST ── */
+  .included { margin-top: 56px; }
+  .included h4 { font-family: 'Archivo Black', sans-serif; font-size: 18px; letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 24px; color: var(--ink-3); }
+  .included-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 28px; }
+  .included-item { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .included-item:last-child, .included-item:nth-last-child(2) { border-bottom: 0; }
+  .included-item .ch { color: var(--red); font-family: 'Archivo Black', sans-serif; font-size: 18px; line-height: 1.2; flex-shrink: 0; min-width: 22px; }
+  .included-item p { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ink); }
+
+  /* ── TEMAS GRID ── */
+  .temas { margin-top: 64px; padding-top: 56px; border-top: 1px solid var(--line); }
+  .temas h4 { font-family: 'Archivo Black', sans-serif; font-size: 28px; text-transform: uppercase; margin: 0 0 28px; letter-spacing: -0.01em; }
+  .temas h4 small { display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 0.18em; color: var(--ink-3); text-transform: uppercase; margin-bottom: 12px; }
+  .temas-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .tema {
+    padding: 22px 18px; border: 1px solid var(--line-2);
+    background: rgba(255,255,255,0.02);
+    display: flex; flex-direction: column; gap: 12px;
+    transition: border-color .2s, background .2s, transform .2s;
+  }
+  .tema:hover { border-color: var(--red); background: rgba(225,10,20,0.06); transform: translateY(-2px); }
+  .tema .ix { font-family: 'Archivo Black', sans-serif; font-size: 13px; color: var(--red); letter-spacing: 0.1em; }
+  .tema .nm { font-family: 'Archivo Black', sans-serif; font-size: 16px; line-height: 1.05; text-transform: uppercase; letter-spacing: -0.005em; }
+
+  /* ── PRATICA — dynamics ── */
+  .dyn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+  .dyn-card {
+    padding: 32px 28px; border: 1px solid var(--line-2);
+    background: var(--bg-2);
+    display: flex; flex-direction: column; gap: 16px;
+    position: relative;
+  }
+  .dyn-card .step {
+    font-family: 'Archivo Black', sans-serif; font-size: 64px; line-height: 0.9;
+    color: var(--red); letter-spacing: -0.03em;
+  }
+  .dyn-card h5 { font-family: 'Archivo Black', sans-serif; font-size: 22px; text-transform: uppercase; margin: 0; letter-spacing: -0.005em; }
+  .dyn-card p { font-size: 15px; line-height: 1.5; color: var(--ink-2); margin: 0; }
+
+  .feedback-row {
+    margin-top: 56px; padding: 36px 36px; border: 1px solid var(--line-2);
+    background: linear-gradient(180deg, rgba(225,10,20,0.06), transparent);
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; align-items: center;
+  }
+  .feedback-row h5 { font-family: 'Archivo Black', sans-serif; font-size: 32px; text-transform: uppercase; margin: 0; line-height: 1; letter-spacing: -0.01em; }
+  .feedback-row h5 small { display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 0.18em; color: var(--red); text-transform: uppercase; margin-bottom: 10px; }
+  .feedback-points { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+  .feedback-points div { font-size: 14px; color: var(--ink-2); padding-left: 18px; position: relative; padding-top: 4px; padding-bottom: 4px; }
+  .feedback-points div::before { content: ''; position: absolute; left: 0; top: 12px; width: 8px; height: 2px; background: var(--red); }
+
+  /* ── WHY COMBO ── */
+  .why-combo { background: #050505; padding: 140px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+  .why-bg-blob { position: absolute; right: -200px; bottom: -200px; width: 700px; height: 700px; background: radial-gradient(circle, rgba(225,10,20,0.30), transparent 60%); filter: blur(60px); pointer-events: none; }
+  .why-inner { position: relative; }
+  .why-quote {
+    font-family: 'Archivo Black', sans-serif; font-size: 80px; line-height: 0.95;
+    text-transform: uppercase; letter-spacing: -0.025em; margin: 0; max-width: 1100px;
+  }
+  .why-quote .red { color: var(--red); }
+  .why-cite { margin-top: 32px; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 96px; padding-top: 56px; border-top: 1px solid var(--line); }
+  .why-cell { display: flex; flex-direction: column; gap: 14px; }
+  .why-cell .ix { font-family: 'Archivo Black', sans-serif; font-size: 44px; color: var(--red); line-height: 0.85; letter-spacing: -0.03em; }
+  .why-cell h5 { font-family: 'Archivo Black', sans-serif; font-size: 22px; text-transform: uppercase; margin: 0; letter-spacing: -0.005em; line-height: 1.05; }
+  .why-cell p { font-size: 15px; line-height: 1.55; color: var(--ink-2); margin: 0; }
+
+  /* ── COMPARATIVO ── */
+  .compare { padding: 140px 0; }
+  .compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px; }
+  .compare-card {
+    border: 1px solid var(--line-2); padding: 40px 32px 32px;
+    background: var(--bg-2);
+    display: flex; flex-direction: column; gap: 20px;
+    position: relative; min-height: 600px;
+  }
+  .compare-card.featured {
+    background: linear-gradient(180deg, #1a0306 0%, #0a0a0a 100%);
+    border-color: var(--red);
+    transform: scale(1.04); z-index: 2;
+    box-shadow: 0 24px 80px rgba(225,10,20,0.18);
+  }
+  .compare-card .badge {
+    position: absolute; top: -1px; right: 24px;
+    background: var(--red); color: #fff;
+    font-family: 'Archivo Black', sans-serif; font-size: 11px;
+    padding: 8px 14px; letter-spacing: 0.18em;
+  }
+  .compare-card h4 { font-family: 'Archivo Black', sans-serif; font-size: 14px; letter-spacing: 0.22em; text-transform: uppercase; margin: 0; color: var(--ink-3); }
+  .compare-card.featured h4 { color: var(--red); }
+  .compare-card h3 {
+    font-family: 'Archivo Black', sans-serif; font-size: 32px;
+    text-transform: uppercase; margin: 4px 0 0; letter-spacing: -0.015em; line-height: 0.95;
+  }
+  .compare-card .for { font-size: 14px; line-height: 1.5; color: var(--ink-2); padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .compare-card ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .compare-card li { font-size: 14px; line-height: 1.4; color: var(--ink-2); padding-left: 22px; position: relative; }
+  .compare-card li::before { content: '+'; position: absolute; left: 0; top: -2px; color: var(--red); font-family: 'Archivo Black', sans-serif; font-size: 18px; line-height: 1.2; }
+  .compare-card.featured li { color: var(--ink); }
+  .compare-card .btn { margin-top: 16px; }
+
+  /* ── FINAL CTA ── */
+  .cta-final {
+    padding: 160px 0; position: relative; overflow: hidden;
+    background:
+      radial-gradient(60% 60% at 50% 80%, rgba(225,10,20,0.45) 0%, transparent 60%),
+      #050505;
+  }
+  .cta-blob { position: absolute; right: -200px; top: -200px; width: 800px; height: 800px; background: radial-gradient(circle, rgba(225,10,20,0.4), transparent 60%); filter: blur(80px); pointer-events: none; }
+  .cta-inner { position: relative; text-align: center; }
+  .cta-inner .eyebrow { font-size: 14px; }
+  .cta-inner h2 {
+    font-family: 'Archivo Black', sans-serif; font-size: 72px;
+    line-height: 0.9; text-transform: uppercase; margin: 24px auto 32px;
+    letter-spacing: -0.03em; max-width: 1100px;
+  }
+  .cta-inner h2 .red { color: var(--red); }
+  .cta-inner p { font-size: 22px; line-height: 1.5; color: var(--ink-2); max-width: 720px; margin: 0 auto 48px; }
+  .cta-inner .micro { font-size: 13px; color: var(--ink-3); letter-spacing: 0.08em; margin-top: 24px; }
+
+  /* ── FOOTER ── */
+  .footer { background: #000; padding: 64px 0 36px; border-top: 1px solid var(--line); }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 56px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+  .footer h6 { font-family: 'Archivo Black', sans-serif; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 18px; }
+  .footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .footer li, .footer a { font-size: 14px; color: var(--ink-2); }
+  .footer a:hover { color: #fff; }
+  .footer .desc { font-size: 14px; line-height: 1.55; color: var(--ink-2); margin: 20px 0 0; max-width: 380px; }
+  .footer-bot { padding-top: 24px; display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-3); letter-spacing: 0.06em; }
+
+  /* ── image-slot styling ── */
+  image-slot {
+    --slot-bg: transparent;
+    --slot-border: transparent;
+    --slot-placeholder-color: var(--ink-3);
+  }
+
+  /* ── decorative dotted patterns ── */
+  .dots {
+    position: absolute; pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,0.18) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== NAV ============== -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="logo">
+      <img src="emergency-logo.png" alt="Emergency Talks">
+    </a>
+    <nav class="nav-links">
+      <a href="#teorica">Revisão Teórica</a>
+      <a href="#pratica">Revisão Prática</a>
+      <a href="#combo">Combo</a>
+      <a href="#planos">Planos</a>
+      <a href="#combo" class="btn">Quero meu combo <span class="arr">→</span></a>
+    </nav>
+  </div>
+</header>
+
+
+<!-- ============== HERO ============== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="hero-meta">
+        <span class="pill"><span class="dot"></span>Vagas abertas · turma 2026</span>
+        <span class="ed">Edição 2026 · 1ª e 2ª fase</span>
+      </div>
+      <h1>
+        <span class="small">Combo Revisões TEME 2026</span>
+        Prepare-se<br/>até o <span class="red">RQE.</span>
+      </h1>
+      <p class="hero-lede">
+        Uma jornada presencial completa para as duas fases da prova de
+        Título em Medicina de Emergência da ABRAMEDE — revisão teórica direcionada
+        e simulações práticas no formato da banca.
+      </p>
+      <div class="hero-cta">
+        <a href="#planos" class="btn lg">Quero garantir meu combo <span class="arr">→</span></a>
+        <a href="#combo" class="btn lg ghost">Como funciona</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-slot" style="aspect-ratio: unset; background: transparent; border: none; display: flex; align-items: center; justify-content: center; padding: 24px 0;">
+        <img src="combo-logo.webp" alt="Combo Revisões TEME 2026" style="width: 100%; max-width: 300px; height: auto; display: block;">
+      </div>
+      <div class="hero-card-row">
+        <div class="hero-card">
+          <div class="l">Teórica</div>
+          <div class="v">31.07<small>1 dia · São Paulo</small></div>
+        </div>
+        <div class="hero-card">
+          <div class="l">Prática</div>
+          <div class="v">3 dias<small>+30 cenários · 100 vagas</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============== MARQUEE ============== -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Revisão Teórica</span>
+    <span class="marquee-item">Revisão Prática</span>
+    <span class="marquee-item">Professores titulados</span>
+    <span class="marquee-item">+30 cenários</span>
+    <span class="marquee-item">100 vagas</span>
+    <span class="marquee-item">Material impresso</span>
+    <span class="marquee-item">Debriefing</span>
+    <span class="marquee-item">São Paulo · SP</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Revisão Teórica</span>
+    <span class="marquee-item">Revisão Prática</span>
+    <span class="marquee-item">Professores titulados</span>
+    <span class="marquee-item">+30 cenários</span>
+    <span class="marquee-item">100 vagas</span>
+    <span class="marquee-item">Material impresso</span>
+    <span class="marquee-item">Debriefing</span>
+    <span class="marquee-item">São Paulo · SP</span>
+  </div>
+</div>
+
+
+<!-- ============== COMBO ============== -->
+<section class="section" id="combo">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag"><span class="num">01</span><span class="lab">O Combo</span></div>
+        <h2>A prova não <span class="red">termina na teórica.</span></h2>
+      </div>
+      <p>
+        O Combo Revisões TEME reúne os dois momentos que decidem a sua aprovação:
+        revisão teórica direcionada para a 1ª fase e simulação prática no formato real
+        da ABRAMEDE para a 2ª fase. Uma jornada única, dois eventos presenciais,
+        a estratégia inteira até o RQE.
+      </p>
+    </div>
+
+    <div class="duo">
+      <div class="duo-card">
+        <div class="ix">Momento 01 · 1ª fase</div>
+        <h3>Revisão<br/>Teórica<br/>Presencial</h3>
+        <div class="when">31 julho · 2026<small>São Paulo · SP · 08h às 18h</small></div>
+        <p>Um dia inteiro para revisar o que realmente importa antes da prova teórica — 10 aulas presenciais com professores titulados, alinhadas ao edital da ABRAMEDE.</p>
+        <div class="keypoints">
+          <div class="kp">10 aulas presenciais direcionadas ao edital</div>
+          <div class="kp">Material impresso exclusivo</div>
+          <div class="kp">Acesso online às gravações após o evento</div>
+        </div>
+      </div>
+
+      <div class="duo-card" style="background: linear-gradient(180deg, #1a0306 0%, #0a0a0a 100%); border-color: var(--red);">
+        <div class="ix">Momento 02 · 2ª fase</div>
+        <h3>Revisão<br/>Prática<br/>Presencial</h3>
+        <div class="when">3 dias presenciais<small>São Paulo · SP · +30 cenários</small></div>
+        <p>Treine como se estivesse diante da banca. Imersão de 3 dias com simulação realística no modelo da ABRAMEDE — você lidera estações e recebe feedback em cada debriefing.</p>
+        <div class="keypoints">
+          <div class="kp">Mais de 30 cenários práticos</div>
+          <div class="kp">Liderança de estação por aluno</div>
+          <div class="kp">Apenas 100 vagas</div>
+        </div>
+      </div>
+
+      <div class="duo-arrow">+</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============== REVISÃO TEÓRICA ============== -->
+<section class="event-block" id="teorica">
+  <div class="wrap">
+    <div class="event-grid">
+      <div class="event-left">
+        <div class="event-eyebrow">Momento 01 · Revisão Teórica TEME</div>
+        <div class="event-num">01</div>
+        <h3>Um dia inteiro<br/>para revisar<br/>o que <span class="red">realmente importa.</span></h3>
+        <p class="pitch">
+          Revisão presencial em São Paulo voltada à 1ª fase do TEME — prova teórica.
+          Conteúdo conduzido por professores titulados, organizado nos blocos mais
+          relevantes do edital da ABRAMEDE, com material impresso exclusivo e acesso
+          posterior às aulas gravadas.
+        </p>
+
+        <div class="event-meta">
+          <div class="cell"><div class="l">Data</div><div class="v">31.07.2026<small>sexta-feira</small></div></div>
+          <div class="cell"><div class="l">Horário</div><div class="v">08h – 18h<small>10 horas de imersão</small></div></div>
+          <div class="cell"><div class="l">Local</div><div class="v">São Paulo<small>SP · Presencial</small></div></div>
+          <div class="cell"><div class="l">Formato</div><div class="v">10 aulas<small>+ material impresso + online pós-evento</small></div></div>
+        </div>
+
+        <a href="#planos" class="btn">Quero a Revisão Teórica <span class="arr">→</span></a>
+      </div>
+
+      <div class="event-right">
+        <div class="event-slot">
+          <image-slot id="teorica-photo" placeholder="Foto sala de aula / professor" shape="rect"></image-slot>
+        </div>
+        <div class="event-callout">
+          <p>"Um dia inteiro para revisar o que realmente importa antes da prova teórica do TEME."</p>
+          <cite>— Frase-chave Revisão Teórica</cite>
+        </div>
+      </div>
+    </div>
+
+    <div class="included">
+      <h4>O que está incluso</h4>
+      <div class="included-grid">
+        <div class="included-item"><div class="ch">+</div><p>10 aulas presenciais direcionadas ao edital da ABRAMEDE</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Professores titulados em medicina de emergência</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Material impresso exclusivo entregue no evento</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Coffee break contínuo durante todo o dia</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Almoço incluso na sua inscrição</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Aulas disponibilizadas online após o evento</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Vagas limitadas para melhor experiência presencial</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Conteúdo objetivo para a reta final antes da prova</p></div>
+      </div>
+    </div>
+
+    <div class="temas">
+      <h4><small>10 blocos · conteúdo direcionado ao edital</small>Temas abordados</h4>
+      <div class="temas-grid">
+        <div class="tema"><div class="ix">01</div><div class="nm">Reanimação, choque & ventilação mecânica</div></div>
+        <div class="tema"><div class="ix">02</div><div class="nm">Trauma & APH</div></div>
+        <div class="tema"><div class="ix">03</div><div class="nm">Via aérea & POCUS</div></div>
+        <div class="tema"><div class="ix">04</div><div class="nm">Sepse & toxicologia</div></div>
+        <div class="tema"><div class="ix">05</div><div class="nm">Emergências clínicas</div></div>
+        <div class="tema"><div class="ix">06</div><div class="nm">Emergência pediátrica</div></div>
+        <div class="tema"><div class="ix">07</div><div class="nm">Neuro</div></div>
+        <div class="tema"><div class="ix">08</div><div class="nm">Cardio</div></div>
+        <div class="tema"><div class="ix">09</div><div class="nm">Revisão dos "O's"</div></div>
+        <div class="tema"><div class="ix">10</div><div class="nm">Gestão & legislação</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============== REVISÃO PRÁTICA ============== -->
+<section class="event-block dark-red" id="pratica">
+  <div class="wrap">
+    <div class="event-grid">
+      <div class="event-left">
+        <div class="event-eyebrow">Momento 02 · Revisão Prática TEME</div>
+        <div class="event-num">02</div>
+        <h3>Treine como<br/>se estivesse<br/><span class="red">diante da banca.</span></h3>
+        <p class="pitch">
+          Imersão presencial de 3 dias em formato de simulação realística — estações
+          construídas no modelo da prova prática da ABRAMEDE. Cada aluno lidera
+          cenários, recebe feedback em debriefing e treina raciocínio clínico sob pressão.
+        </p>
+
+        <div class="event-meta">
+          <div class="cell"><div class="l">Duração</div><div class="v">3 dias<small>imersão presencial</small></div></div>
+          <div class="cell"><div class="l">Cenários</div><div class="v">+30<small>estações simuladas</small></div></div>
+          <div class="cell"><div class="l">Vagas</div><div class="v">100<small>turmas reduzidas</small></div></div>
+          <div class="cell"><div class="l">Formato</div><div class="v">ABRAMEDE<small>modelo real da prova</small></div></div>
+        </div>
+
+        <a href="#planos" class="btn">Quero a Revisão Prática <span class="arr">→</span></a>
+      </div>
+
+      <div class="event-right">
+        <div class="event-slot">
+          <image-slot id="pratica-photo" placeholder="Foto simulação / estação prática" shape="rect"></image-slot>
+        </div>
+        <div class="event-callout">
+          <p>"Treine como se estivesse diante da banca."</p>
+          <cite>— Frase-chave Revisão Prática</cite>
+        </div>
+      </div>
+    </div>
+
+    <h4 style="font-family: 'Archivo Black', sans-serif; font-size: 28px; text-transform: uppercase; margin: 96px 0 0; letter-spacing: -0.01em;">
+      <small style="display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 0.18em; color: var(--red); text-transform: uppercase; margin-bottom: 12px;">Como funciona a dinâmica</small>
+      A imersão acontece em 3 movimentos
+    </h4>
+
+    <div class="dyn-grid">
+      <div class="dyn-card">
+        <div class="step">01</div>
+        <h5>Entra na estação</h5>
+        <p>Você recebe o cenário simulado no modelo da prova da ABRAMEDE. Os temas não são revelados antes — para preservar a imprevisibilidade da prova real.</p>
+      </div>
+      <div class="dyn-card">
+        <div class="step">02</div>
+        <h5>Lidera o caso</h5>
+        <p>Interpreta o caso, conduz a situação, organiza a equipe, comunica a conduta. Cada aluno lidera pelo menos uma vez em cada tema selecionado.</p>
+      </div>
+      <div class="dyn-card">
+        <div class="step">03</div>
+        <h5>Recebe o debriefing</h5>
+        <p>O feedback acontece logo após cada estação — pontos fortes, ajustes na conduta, comunicação e postura. É onde a simulação vira aprendizado real.</p>
+      </div>
+    </div>
+
+    <div class="feedback-row">
+      <h5><small>O que o debriefing aponta</small>Feedback estruturado</h5>
+      <div class="feedback-points">
+        <div>Pontos fortes da condução</div>
+        <div>Postura diante da estação</div>
+        <div>Erros de condução</div>
+        <div>Caminhos para melhorar antes da prova</div>
+        <div>Falhas de comunicação</div>
+        <div>Tomada de decisão sob pressão</div>
+      </div>
+    </div>
+
+    <div class="included" style="margin-top: 80px;">
+      <h4>O que está incluso</h4>
+      <div class="included-grid">
+        <div class="included-item"><div class="ch">+</div><p>3 dias de simulações presenciais</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Mais de 30 cenários práticos</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Estações no modelo da prova da ABRAMEDE</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Liderança de estação garantida por aluno</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Feedback em debriefing após cada cenário</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Coffee break contínuo durante todo o dia</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Apenas 100 vagas para qualidade da imersão</p></div>
+        <div class="included-item"><div class="ch">+</div><p>Conteúdo focado em raciocínio clínico sob pressão</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============== POR QUE O COMBO ============== -->
+<section class="why-combo">
+  <div class="why-bg-blob"></div>
+  <div class="wrap why-inner">
+    <div class="section-tag" style="margin-bottom: 20px;"><span class="num">03</span><span class="lab">Por que fazer o combo</span></div>
+    <p class="why-quote">
+      A prova não termina na <span class="strike-red">teórica</span>. Sua preparação também <span class="red">não pode terminar.</span>
+    </p>
+    <div class="why-cite">— Discurso central do Combo Revisões TEME 2026</div>
+
+    <div class="why-grid">
+      <div class="why-cell">
+        <div class="ix">01</div>
+        <h5>Conteúdo + simulação na mesma jornada</h5>
+        <p>Você não compra duas revisões soltas. Compra uma estratégia conectada — teoria objetiva na reta final + treino prático antes da banca, no mesmo plano de estudo.</p>
+      </div>
+      <div class="why-cell">
+        <div class="ix">02</div>
+        <h5>Reta final até o RQE</h5>
+        <p>A jornada acompanha o aluno da 1ª fase à 2ª fase. Quem faz só a teórica para no meio do caminho. O combo é para quem quer chegar até o RQE.</p>
+      </div>
+      <div class="why-cell">
+        <div class="ix">03</div>
+        <h5>Experiência presencial completa</h5>
+        <p>Aulas, material impresso, simulações, feedback, alimentação inclusa. Dois eventos pensados para você focar em estudar — e não em logística.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============== COMPARATIVO / PLANOS ============== -->
+<section class="compare" id="planos">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag"><span class="num">04</span><span class="lab">Escolha sua jornada</span></div>
+        <h2>Três caminhos. <span class="red">Um objetivo.</span></h2>
+      </div>
+      <p>
+        Você pode entrar apenas na Revisão Teórica, apenas na Revisão Prática
+        ou levar o Combo completo. O Combo é desenhado para quem quer chegar
+        preparado às duas fases do TEME — e é a escolha da maior parte dos alunos.
+      </p>
+    </div>
+
+    <div class="compare-grid">
+      <!-- só teórica -->
+      <div class="compare-card">
+        <h4>Plano 01</h4>
+        <h3>Apenas Revisão Teórica</h3>
+        <p class="for">Para quem já tem repertório prático e quer fechar a 1ª fase com revisão direcionada.</p>
+        <ul>
+          <li>1 dia de imersão em São Paulo · 31.07.2026</li>
+          <li>10 aulas presenciais com professores titulados</li>
+          <li>Conteúdo alinhado ao edital da ABRAMEDE</li>
+          <li>Material impresso exclusivo</li>
+          <li>Coffee break + almoço inclusos</li>
+          <li>Aulas online após o evento</li>
+        </ul>
+        <a href="#" class="btn ghost">Quero apenas a Teórica <span class="arr">→</span></a>
+      </div>
+
+      <!-- combo -->
+      <div class="compare-card featured">
+        <div class="badge">A maioria escolhe</div>
+        <h4>Plano 02 · Combo</h4>
+        <h3>Combo Revisões TEME</h3>
+        <p class="for">Para quem quer uma jornada completa — da 1ª fase à 2ª fase, com a estratégia inteira até o RQE.</p>
+        <ul>
+          <li>Tudo da Revisão Teórica, mais:</li>
+          <li>3 dias de imersão prática presencial</li>
+          <li>+30 cenários simulados no modelo ABRAMEDE</li>
+          <li>Liderança garantida em estações</li>
+          <li>Feedback em debriefing por estação</li>
+          <li>Coffee break durante todos os dias</li>
+          <li>Acesso prioritário às vagas (100 limitadas)</li>
+          <li>Preparação contínua para 1ª e 2ª fase</li>
+        </ul>
+        <a href="#" class="btn">Quero meu Combo <span class="arr">→</span></a>
+      </div>
+
+      <!-- só prática -->
+      <div class="compare-card">
+        <h4>Plano 03</h4>
+        <h3>Apenas Revisão Prática</h3>
+        <p class="for">Para quem já passou na teórica e foca apenas na 2ª fase — simulação intensiva antes da banca.</p>
+        <ul>
+          <li>3 dias presenciais em São Paulo</li>
+          <li>+30 cenários simulados no modelo ABRAMEDE</li>
+          <li>Liderança de estação por aluno</li>
+          <li>Feedback estruturado em cada debriefing</li>
+          <li>Coffee break durante todos os dias</li>
+          <li>Apenas 100 vagas para qualidade da imersão</li>
+        </ul>
+        <a href="#" class="btn ghost">Quero apenas a Prática <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============== CTA FINAL ============== -->
+<section class="cta-final">
+  <div class="cta-blob"></div>
+  <div class="wrap cta-inner">
+    <div class="eyebrow">Combo Revisões TEME 2026</div>
+    <h2>Chegue preparado<br/>para as duas etapas<br/>mais <span class="red">importantes do TEME.</span></h2>
+    <p>Vagas limitadas. A turma 2026 já está em formação — garanta sua participação antes do fechamento das inscrições.</p>
+    <a href="#" class="btn lg">Quero meu Combo Revisões <span class="arr">→</span></a>
+    <div class="micro">31.07.2026 · São Paulo/SP · Combo presencial</div>
+  </div>
+</section>
+
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">
+          <img src="emergency-logo.png" alt="Emergency Talks">
+        </div>
+        <p class="desc">Treinamentos presenciais e educação continuada para médicos que querem tomar a melhor decisão nos minutos que mais importam.</p>
+      </div>
+      <div>
+        <h6>Combo TEME 2026</h6>
+        <ul>
+          <li><a href="#teorica">Revisão Teórica</a></li>
+          <li><a href="#pratica">Revisão Prática</a></li>
+          <li><a href="#combo">O que é o Combo</a></li>
+          <li><a href="#planos">Planos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h6>Talks</h6>
+        <ul>
+          <li><a href="#">Educação continuada</a></li>
+          <li><a href="#">In-company</a></li>
+          <li><a href="#">Cursos online</a></li>
+          <li><a href="#">Eventos presenciais</a></li>
+        </ul>
+      </div>
+      <div>
+        <h6>Contato</h6>
+        <ul>
+          <li>(85) 99734.5004</li>
+          <li>contato@emergencytalks.com.br</li>
+          <li>Seg–sex · 9h às 18h</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <div>© 2026 Grupo Talks · Emergency Talks · Todos os direitos reservados</div>
+      <div>Política de privacidade · Termos</div>
+    </div>
+  </div>
+</footer>
+
+<script src="image-slot.js"></script>
+</body>
+</html>
