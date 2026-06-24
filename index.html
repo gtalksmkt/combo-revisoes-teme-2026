@@ -27,6 +27,7 @@
   * { box-sizing: border-box; }
   img { max-width: 100%; display: block; }
   a { color: inherit; text-decoration: none; }
+  h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
   button { font-family: inherit; }
 
   /* ── tokens ── */
@@ -133,7 +134,7 @@
   /* ── SECTION CHROME ── */
   .section { padding: 130px 0; position: relative; }
   .section-head { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; margin-bottom: 72px; align-items: end; }
-  .section-head h2 { font-family: 'Archivo Black', sans-serif; font-size: 48px; line-height: 0.92; text-transform: uppercase; margin: 16px 0 0; letter-spacing: -0.025em; }
+  .section-head h2 { font-family: 'Archivo Black', sans-serif; font-size: clamp(28px, 6.2vw, 48px); line-height: 0.92; text-transform: uppercase; margin: 16px 0 0; letter-spacing: -0.025em; }
   .section-head p { font-size: 19px; color: var(--ink-2); line-height: 1.55; margin: 0; }
   .section-tag { display: flex; align-items: center; gap: 12px; }
   .section-tag .num { font-family: 'Archivo Black', sans-serif; font-size: 14px; color: var(--red); letter-spacing: 0.1em; }
@@ -176,7 +177,7 @@
   .event-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 80px; align-items: start; }
   .event-left .event-num { font-family: 'Archivo Black', sans-serif; font-size: 120px; line-height: 0.85; color: var(--red); letter-spacing: -0.04em; margin: 0 0 20px; }
   .event-left .event-eyebrow { font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; margin-bottom: 16px; }
-  .event-left h3 { font-family: 'Archivo Black', sans-serif; font-size: 60px; line-height: 0.92; text-transform: uppercase; margin: 0 0 28px; letter-spacing: -0.02em; }
+  .event-left h3 { font-family: 'Archivo Black', sans-serif; font-size: clamp(28px, 7.4vw, 60px); line-height: 0.92; text-transform: uppercase; margin: 0 0 28px; letter-spacing: -0.02em; }
   .event-left h3 .red { color: var(--red); }
   .event-left .pitch { font-size: 19px; line-height: 1.55; color: var(--ink-2); margin: 0 0 36px; max-width: 540px; }
   .event-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 32px 0; }
@@ -322,7 +323,7 @@
   .cta-inner { position: relative; text-align: center; }
   .cta-inner .eyebrow { font-size: 14px; }
   .cta-inner h2 {
-    font-family: 'Archivo Black', sans-serif; font-size: 72px;
+    font-family: 'Archivo Black', sans-serif; font-size: clamp(30px, 8vw, 72px);
     line-height: 0.9; text-transform: uppercase; margin: 24px auto 32px;
     letter-spacing: -0.03em; max-width: 1100px;
   }
@@ -366,7 +367,10 @@
     width: 100%; aspect-ratio: 4/5;
     background: var(--bg-2); border: 1px solid var(--line);
     position: relative; overflow: hidden;
+    touch-action: pan-y; cursor: grab; user-select: none;
   }
+  .pratica-slideshow:active { cursor: grabbing; }
+  .slide img { -webkit-user-drag: none; user-select: none; pointer-events: none; }
   .slide-track {
     display: flex; height: 100%;
     transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
@@ -429,7 +433,7 @@
     .temas-grid { grid-template-columns: repeat(2, 1fr); }
 
     /* pratica section */
-    .feedback-section { grid-template-columns: 1fr; gap: 40px; }
+    .feedback-row { grid-template-columns: 1fr; gap: 28px; }
     .feedback-points { grid-template-columns: 1fr; }
 
     /* evento */
@@ -443,6 +447,20 @@
 
     /* planos */
     .compare-grid { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+    /* tighter vertical rhythm */
+    .section { padding: 80px 0; }
+    .compare { padding: 80px 0; }
+    .cta-final { padding: 96px 0; }
+    .section-head { margin-bottom: 36px; }
+
+    /* let long buttons wrap instead of overflowing (keep nav button on one line) */
+    .btn { white-space: normal; }
+    .nav-inner .btn { white-space: nowrap; }
+
+    /* bigger, easier-to-tap slider dots (visual stays small, hit area grows) */
+    .slide-dot { width: 9px; height: 9px; position: relative; }
+    .slide-dot::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; }
 
     /* footer */
     .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
@@ -479,6 +497,15 @@
     /* planos */
     .compare-grid { max-width: 100%; }
     .compare-card { padding: 28px 20px; }
+
+    /* tighter vertical rhythm */
+    .section { padding: 56px 0; }
+    .compare { padding: 56px 0; }
+    .cta-final { padding: 72px 0; }
+    .duo-card { padding: 28px 22px; min-height: 0; }
+    .feedback-row { padding: 26px 22px; }
+    .feedback-row h5 { font-size: 24px; }
+    .compare-card { min-height: 0; }
 
     /* footer */
     .footer-grid { grid-template-columns: 1fr; }
@@ -722,11 +749,11 @@
       <div class="event-right">
         <div class="pratica-slideshow">
           <div class="slide-track" id="slideTrack">
-            <div class="slide"><img src="foto-pratica-01.png" alt="Revisão Prática TEME 2026" style="width:100%;height:100%;object-fit:cover;"></div>
-            <div class="slide"><img src="foto-pratica-02.png" alt="Revisão Prática TEME 2026" style="width:100%;height:100%;object-fit:cover;"></div>
-            <div class="slide"><img src="foto-pratica-03.png" alt="Revisão Prática TEME 2026" style="width:100%;height:100%;object-fit:cover;"></div>
-            <div class="slide"><img src="foto-pratica-04.png" alt="Revisão Prática TEME 2026" style="width:100%;height:100%;object-fit:cover;"></div>
-            <div class="slide"><img src="foto-pratica-05.png" alt="Revisão Prática TEME 2026" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="slide"><img src="foto-pratica-01.png" alt="Revisão Prática TEME 2026" decoding="async" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="slide"><img src="foto-pratica-02.png" alt="Revisão Prática TEME 2026" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="slide"><img src="foto-pratica-03.png" alt="Revisão Prática TEME 2026" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="slide"><img src="foto-pratica-04.png" alt="Revisão Prática TEME 2026" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="slide"><img src="foto-pratica-05.png" alt="Revisão Prática TEME 2026" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;"></div>
           </div>
           <div class="slide-dots" id="slideDots">
             <div class="slide-dot active"></div>
@@ -790,7 +817,7 @@
       </p>
     </div>
     <div class="evento-photo-slot" style="aspect-ratio: unset; background: transparent; border: none; display: block; padding: 0;">
-      <img src="mapa-do-evento.webp" alt="Mapa do Evento" style="width: 100%; height: auto; display: block;">
+      <img src="mapa-do-evento.webp" alt="Mapa do Evento" loading="lazy" decoding="async" style="width: 100%; height: auto; display: block;">
     </div>
 
     <div class="included">
@@ -940,17 +967,45 @@
 <script src="image-slot.js"></script>
 <script>
   (function() {
+    const slideshow = document.querySelector('.pratica-slideshow');
     const track = document.getElementById('slideTrack');
     const dots = document.querySelectorAll('#slideDots .slide-dot');
-    let current = 0;
-    const total = 5;
-    function goTo(n) {
-      current = (n + total) % total;
+    if (!slideshow || !track) return;
+    const total = dots.length || 5;
+    let current = 0, timer = null;
+
+    function render() {
       track.style.transform = 'translateX(-' + (current * 100) + '%)';
       dots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
     }
-    dots.forEach(function(d, i) { d.addEventListener('click', function() { goTo(i); }); });
-    setInterval(function() { goTo(current + 1); }, 4000);
+    function goTo(n) { current = (n + total) % total; render(); }
+    function play() { stop(); timer = setInterval(function() { goTo(current + 1); }, 4500); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+    dots.forEach(function(d, i) { d.addEventListener('click', function() { goTo(i); play(); }); });
+
+    // swipe (touch) + drag (mouse) so it feels right on mobile
+    let startX = null, deltaX = 0, dragging = false;
+    function down(x) { startX = x; deltaX = 0; dragging = true; stop(); }
+    function move(x) { if (dragging) deltaX = x - startX; }
+    function up() {
+      if (!dragging) return;
+      dragging = false;
+      if (Math.abs(deltaX) > 40) goTo(current + (deltaX < 0 ? 1 : -1));
+      play();
+    }
+    slideshow.addEventListener('touchstart', function(e) { down(e.touches[0].clientX); }, { passive: true });
+    slideshow.addEventListener('touchmove', function(e) { move(e.touches[0].clientX); }, { passive: true });
+    slideshow.addEventListener('touchend', up);
+    slideshow.addEventListener('mousedown', function(e) { e.preventDefault(); down(e.clientX); });
+    window.addEventListener('mousemove', function(e) { move(e.clientX); });
+    window.addEventListener('mouseup', up);
+
+    // pause autoplay while the tab is hidden
+    document.addEventListener('visibilitychange', function() { document.hidden ? stop() : play(); });
+
+    render();
+    play();
   })();
 </script>
 </body>
