@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
-<title>Combo Revisões TEME 2026 — Talks</title>
+<title>Revisões TEME 2026 — Talks</title>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -140,16 +140,8 @@
   .section-tag .num { font-family: 'Archivo Black', sans-serif; font-size: 14px; color: var(--red); letter-spacing: 0.1em; }
   .section-tag .lab { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; }
 
-  /* ── COMBO DUO ── */
+  /* ── DUO (momentos) ── */
   .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; position: relative; }
-  .duo-arrow {
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    width: 72px; height: 72px; border-radius: 50%; background: var(--red);
-    display: flex; align-items: center; justify-content: center; color: #fff;
-    font-family: 'Archivo Black', sans-serif; font-size: 28px;
-    box-shadow: 0 0 0 8px #000, 0 0 40px rgba(225,10,20,0.6);
-    z-index: 2;
-  }
   .duo-card {
     background: var(--bg-2); border: 1px solid var(--line);
     padding: 40px 36px 36px; display: flex; flex-direction: column; gap: 18px;
@@ -280,7 +272,7 @@
 
   /* ── COMPARATIVO ── */
   .compare { padding: 140px 0; }
-  .compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px; }
+  .compare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 64px; max-width: 900px; margin-left: auto; margin-right: auto; }
   .compare-card {
     border: 1px solid var(--line-2); padding: 40px 32px 32px;
     background: var(--bg-2);
@@ -421,10 +413,9 @@
     .hero h1 { font-size: 34px; }
     .hero-lede { font-size: 15px; }
 
-    /* combo section */
+    /* momentos section */
     .section-head { grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px; }
     .duo { grid-template-columns: 1fr; }
-    .duo-arrow { display: none; }
 
     /* event sections */
     .event-block { padding: 64px 0; }
@@ -520,14 +511,13 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a href="#" class="logo">
-      <img src="emergency-logo.png" alt="Emergency Talks">
+      <img src="Combo-de-revisoes.png" alt="Revisões TEME">
     </a>
     <nav class="nav-links">
       <a href="#teorica">Revisão Teórica</a>
       <a href="#pratica">Revisão Prática</a>
-      <a href="#combo">Combo</a>
       <a href="#planos">Planos</a>
-      <a href="#combo" class="btn">Quero meu combo <span class="arr">→</span></a>
+      <a href="#planos" class="btn">Quero me inscrever <span class="arr">→</span></a>
     </nav>
   </div>
 </header>
@@ -550,19 +540,16 @@
         Uma jornada completa pensada para as duas fases da Prova de Título de Medicina de Emergência da ABRAMEDE.
       </p>
       <div class="hero-cta">
-        <a href="https://emergencytalks.com.br/?add-to-cart=25438" class="btn lg">Quero garantir meu combo <span class="arr">→</span></a>
-        <a href="#combo" class="btn lg ghost">Como funciona</a>
+        <a href="#planos" class="btn lg">Ver opções de inscrição <span class="arr">→</span></a>
+        <a href="#momentos" class="btn lg ghost">Como funciona</a>
       </div>
     </div>
 
     <div class="hero-right">
-      <div class="hero-slot" style="aspect-ratio: unset; background: transparent; border: none; display: flex; align-items: center; justify-content: center; padding: 24px 0;">
-        <img src="combo-logo.webp" alt="Combo Revisões TEME 2026" style="width: 100%; max-width: 300px; height: auto; display: block;">
-      </div>
       <div class="hero-card-row">
         <div class="hero-card">
           <div class="l">Teórica Virtual</div>
-          <div class="v">31.07<small>1 dia · São Paulo</small></div>
+          <div class="v">31.07<small>1 dia · Online</small></div>
         </div>
         <div class="hero-card">
           <div class="l">Prática</div>
@@ -597,19 +584,18 @@
 </div>
 
 
-<!-- ============== COMBO ============== -->
-<section class="section" id="combo">
+<!-- ============== MOMENTOS ============== -->
+<section class="section" id="momentos">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <div class="section-tag"><span class="num">01</span><span class="lab">O Combo</span></div>
+        <div class="section-tag"><span class="num">01</span><span class="lab">Os Dois Momentos</span></div>
         <h2>Prepare-se até o <span class="red">RQE</span></h2>
       </div>
       <p>
-        O Combo Revisões TEME reúne os dois momentos que decidem a sua aprovação:
-        revisão teórica direcionada para a 1ª fase e simulação prática no formato real
-        da ABRAMEDE para a 2ª fase. Uma jornada única, dois eventos presenciais,
-        a estratégia inteira até o RQE.
+        O caminho até o RQE passa por dois momentos decisivos: a revisão teórica
+        direcionada para a 1ª fase e a simulação prática no formato real da ABRAMEDE
+        para a 2ª fase. Conheça os dois e escolha o seu.
       </p>
     </div>
 
@@ -626,6 +612,7 @@
           <div class="kp">Gravações disponíveis após a transmissão</div>
           <div class="kp">Revise quando quiser até a data da prova</div>
         </div>
+        <a href="https://emergencytalks.com.br/?add-to-cart=26338" class="btn" style="margin-top: auto;">Quero garantir minha vaga <span class="arr">→</span></a>
       </div>
 
       <div class="duo-card" style="background: linear-gradient(180deg, #1a0306 0%, #0a0a0a 100%); border-color: var(--red);">
@@ -641,9 +628,8 @@
           <div class="kp">Coffee break durante todo o evento</div>
           <div class="kp">Área de auto treinamento</div>
         </div>
+        <a href="https://wa.me/5585998302705?text=Ol%C3%A1%2C%20tenho%20interesse%20na%20Revis%C3%A3o%20Pr%C3%A1tica%20TEME%202026%20e%20quero%20entrar%20na%20lista%20de%20interessados." target="_blank" rel="noopener" class="btn" style="margin-top: auto;">Lista de interessados <span class="arr">→</span></a>
       </div>
-
-      <div class="duo-arrow">+</div>
     </div>
   </div>
 </section>
@@ -670,7 +656,7 @@
           <div class="event-stat-t">emergencistas aprovados no TEME 2025 foram alunos Talks</div>
         </div>
 
-        <a href="https://emergencytalks.com.br/?add-to-cart=25438" class="btn">Quero garantir meu combo <span class="arr">→</span></a>
+        <a href="https://emergencytalks.com.br/?add-to-cart=26338" class="btn">Quero garantir minha vaga <span class="arr">→</span></a>
       </div>
 
       <div class="event-right">
@@ -743,7 +729,7 @@
           <div class="event-stat-t">dos cenários da prova prática do TEME 2025 — acertamos todos</div>
         </div>
 
-        <a href="https://emergencytalks.com.br/?add-to-cart=25438" class="btn">Quero garantir meu combo <span class="arr">→</span></a>
+        <a href="https://wa.me/5585998302705?text=Ol%C3%A1%2C%20tenho%20interesse%20na%20Revis%C3%A3o%20Pr%C3%A1tica%20TEME%202026%20e%20quero%20entrar%20na%20lista%20de%20interessados." target="_blank" rel="noopener" class="btn">Lista de interessados <span class="arr">→</span></a>
       </div>
 
       <div class="event-right">
@@ -843,12 +829,11 @@
     <div class="section-head">
       <div>
         <div class="section-tag"><span class="num">04</span><span class="lab">Escolha sua jornada</span></div>
-        <h2>Três caminhos. <span class="red">Um objetivo.</span></h2>
+        <h2>Dois caminhos. <span class="red">Um objetivo.</span></h2>
       </div>
       <p>
-        Você pode entrar apenas na Revisão Teórica, apenas na Revisão Prática
-        ou levar o Combo completo. O Combo é desenhado para quem quer chegar
-        preparado às duas fases do TEME — e é a escolha da maior parte dos alunos.
+        Escolha o momento que você precisa: a Revisão Teórica Virtual para a
+        1ª fase ou a Revisão Prática presencial para a 2ª fase do TEME.
       </p>
     </div>
 
@@ -866,33 +851,14 @@
           <li>Acesso às gravações após a transmissão</li>
           <li>Revise quando quiser até a data da prova</li>
         </ul>
-        <a href="https://emergencytalks.com.br/?add-to-cart=26338" class="btn ghost">Quero apenas a teórica <span class="arr">→</span></a>
+        <a href="https://emergencytalks.com.br/?add-to-cart=26338" class="btn ghost">Quero apenas a teórica virtual <span class="arr">→</span></a>
       </div>
 
-      <!-- combo -->
-      <div class="compare-card featured">
-        <div class="badge">A maioria escolhe!</div>
-        <h4>Plano 02 — Combo Revisões TEME</h4>
-        <h3>Combo Revisões TEME</h3>
-        <p class="for">Para quem quer uma jornada completa — da 1ª fase à 2ª fase, com a estratégia inteira até o RQE.</p>
-        <ul>
-          <li>Tudo da Revisão Teórica Virtual, mais:</li>
-          <li>5 estações de simulações diferentes</li>
-          <li>30 cenários realistas</li>
-          <li>Workshops de POCUS e Via Aérea</li>
-          <li>10 encontros online até a data da prova</li>
-          <li>Coffee break durante todo o evento</li>
-          <li>Área de autotreinamento</li>
-          <li>Oferta especial de Combo Revisões</li>
-        </ul>
-        <a href="https://emergencytalks.com.br/?add-to-cart=25438" class="btn">Quero meu combo <span class="arr">→</span></a>
-      </div>
-
-      <!-- só prática -->
+      <!-- prática -->
       <div class="compare-card">
-        <h4>Plano 03 — Revisão Prática Presencial</h4>
+        <h4>Plano 02 — Revisão Prática Presencial</h4>
         <h3>Revisão Prática Presencial</h3>
-        <p class="for">Para quem já passou na teórica e foca apenas na 2ª fase — simulação intensiva antes da banca.</p>
+        <p class="for">Simulação intensiva no formato real da banca, para quem foca na 2ª fase do TEME.</p>
         <ul>
           <li>5 estações de simulações diferentes</li>
           <li>30 cenários realistas</li>
@@ -901,7 +867,7 @@
           <li>Coffee break durante todo o evento</li>
           <li>Área de autotreinamento</li>
         </ul>
-        <a href="https://emergencytalks.com.br/?add-to-cart=25276" class="btn ghost">Quero apenas a prática <span class="arr">→</span></a>
+        <a href="https://wa.me/5585998302705?text=Ol%C3%A1%2C%20tenho%20interesse%20na%20Revis%C3%A3o%20Pr%C3%A1tica%20TEME%202026%20e%20quero%20entrar%20na%20lista%20de%20interessados." target="_blank" rel="noopener" class="btn ghost">Lista de interessados <span class="arr">→</span></a>
       </div>
     </div>
   </div>
@@ -912,10 +878,10 @@
 <section class="cta-final">
   <div class="cta-blob"></div>
   <div class="wrap cta-inner">
-    <div class="eyebrow">Combo Revisões TEME 2026</div>
+    <div class="eyebrow">Revisões TEME 2026</div>
     <h2>Chegue preparado<br/>para as duas etapas<br/>mais <span class="red">importantes do TEME.</span></h2>
     <p>Vagas limitadas. A turma 2026 já está em formação — garanta sua participação antes do fechamento das inscrições.</p>
-    <a href="https://emergencytalks.com.br/?add-to-cart=25438" class="btn lg">Quero meu Combo Revisões <span class="arr">→</span></a>
+    <a href="#planos" class="btn lg">Ver opções de inscrição <span class="arr">→</span></a>
   </div>
 </section>
 
@@ -931,11 +897,11 @@
         <p class="desc">Treinamentos presenciais e educação continuada para médicos que querem tomar a melhor decisão nos minutos que mais importam.</p>
       </div>
       <div>
-        <h6>Combo TEME 2026</h6>
+        <h6>Revisões TEME 2026</h6>
         <ul>
           <li><a href="#teorica">Revisão Teórica</a></li>
           <li><a href="#pratica">Revisão Prática</a></li>
-          <li><a href="#combo">O que é o Combo</a></li>
+          <li><a href="#momentos">Como funciona</a></li>
           <li><a href="#planos">Planos</a></li>
         </ul>
       </div>
